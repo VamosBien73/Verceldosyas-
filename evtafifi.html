@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaBien Akademi - İspanyolca A1 Seviye Testi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
+            --accent-color: #fbbf24;
+            --success: #22c55e;
+            --error: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 20px; line-height: 1.6; }
+
+        /* Header & Branding */
+        .header { text-align: center; padding: 20px; margin-bottom: 30px; border-bottom: 2px solid var(--card-bg); }
+        .logo { font-size: 2rem; font-weight: 700; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; }
+        .timer-box { position: sticky; top: 10px; right: 10px; background: var(--accent-color); color: #000; padding: 10px 20px; border-radius: 50px; font-weight: bold; width: fit-content; margin: 0 auto 20px auto; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+        /* Rules Container */
+        .rules-box { background: rgba(56, 189, 248, 0.1); border-left: 4px solid #38bdf8; padding: 15px; margin-bottom: 25px; border-radius: 8px; font-size: 0.9rem; }
+
+        /* Test Structure */
+        .container { max-width: 800px; margin: auto; }
+        .section { background: var(--card-bg); padding: 25px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: transform 0.3s ease; }
+        .section-title { color: var(--accent-color); border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 20px; }
+
+        /* Question Styles */
+        .question { margin-bottom: 20px; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.03); }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .btn-opt { background: #334155; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 1rem; }
+        .btn-opt:hover { background: #475569; transform: translateY(-2px); }
+        
+        /* Interactive States */
+        .correct { background-color: var(--success) !important; color: white; }
+        .wrong { background-color: var(--error) !important; color: white; }
+        .feedback { margin-top: 10px; font-size: 0.9rem; display: none; padding: 10px; border-radius: 5px; background: rgba(0,0,0,0.2); }
+
+        input[type="text"] { background: #0f172a; border: 1px solid #334155; color: white; padding: 10px; border-radius: 5px; width: 100%; margin-top: 10px; }
+
+        /* Results */
+        #result-area { text-align: center; display: none; }
+        .score-display { font-size: 3rem; font-weight: bold; color: var(--accent-color); }
+
+        @media (max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+            body { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">VaBien Akademi</div>
+    <p>İspanyolca A1 Seviye Gelişim Testi</p>
+</div>
+
+<div class="timer-box" id="timer">Süre: 45:00</div>
+
+<div class="container">
+    <div class="rules-box">
+        <strong>💡 Kural Hatırlatması:</strong> -AR ile biten fiillerde köke <em>-o, -as, -a, -amos, -áis, -an</em> takıları gelir. Tilde (accent) kullanımı önemlidir ancak bu testte tildesiz yazımlar da doğru kabul edilecektir.
+    </div>
+
+    <form id="quiz-form">
+        <div class="section">
+            <h3 class="section-title">Bölüm 1: Temel Fiiller (30 Puan)</h3>
+            <div class="question" data-ans="trabajar">
+                <p>1. "Çalışmak" fiilinin İspanyolca karşılığı nedir?</p>
+                <div class="options">
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'estudiar', 'Yanlış! Estudiar ders çalışmak demektir.')">estudiar</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'trabajar', 'Doğru! Trabajar genel anlamda çalışmaktır.')">trabajar</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'viajar', 'Yanlış! Viajar seyahat etmektir.')">viajar</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'mirar', 'Yanlış! Mirar bakmak demektir.')">mirar</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" data-ans="pagar">
+                <p>2. "Ödemek" fiili aşağıdakilerden hangisidir?</p>
+                <div class="options">
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'pagar', 'Bravo! Pagar ödemek demektir.')">pagar</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'comprar', 'Yanlış! Comprar satın almaktır.')">comprar</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'buscar', 'Yanlış! Buscar aramak demektir.')">buscar</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'necesitar', 'Yanlış! Necesitar ihtiyaç duymaktır.')">necesitar</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Bölüm 2: Kişilik Özellikleri (40 Puan)</h3>
+            <div class="rules-box"><strong>Kural:</strong> İspanyolca'da "-o" ile biten sıfatlar erkekler için, "-a" ile bitenler kadınlar için kullanılır.</div>
+            
+            <div class="question">
+                <p>3. Görseldeki "Mentiroso" ne anlama gelir?</p>
+                <div class="options">
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'yalancı', 'Doğru! Mentiros/a yalancı demektir.')">Yalancı</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'cimri', 'Yanlış! Cimri Tacaño demektir.')">Cimri</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question">
+                <p>4. "Tacaño" bir kişi nasıldır?</p>
+                <input type="text" placeholder="Türkçe karşılığını yazın..." onkeydown="handleInput(event, this, 'cimri', 'Tacaño cimri veya pinti demektir.')">
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question">
+                <p>5. "Chismoso" kelimesinin anlamı nedir?</p>
+                <div class="options">
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'dedikoducu', 'Harika! Chismoso dedikoducu demektir.')">Dedikoducu</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'kıskanç', 'Yanlış! Kıskanç Envidioso demektir.')">Kıskanç</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Bölüm 3: "B" ile Başlayan Fiiller (30 Puan)</h3>
+            <div class="question">
+                <p>6. "Banyo yapmak" fiili nedir? (Görselden hatırla)</p>
+                <input type="text" placeholder="İspanyolca yazın..." onkeydown="handleInput(event, this, 'bañarse', 'Doğru cevap bañarse olacaktır.')">
+                <div class="feedback"></div>
+            </div>
+            <div class="question">
+                <p>7. "Bajar" fiilinin anlamı nedir?</p>
+                <div class="options">
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'inmek', 'Doğru! Bajar inmek veya indirmek demektir.')">İnmek</button>
+                    <button type="button" class="btn-opt" onclick="checkBtn(this, 'silmek', 'Yanlış! Silmek Borrar demektir.')">Silmek</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <button type="button" onclick="calculateScore()" style="width:100%; padding:20px; background:var(--primary-gradient); border:none; border-radius:10px; color:white; font-weight:bold; cursor:pointer; font-size:1.2rem;">TESTİ BİTİR (Ctrl + Enter)</button>
+        <button type="button" onclick="location.reload()" style="width:100%; margin-top:10px; background:none; border:1px solid #334155; color:var(--text-muted); cursor:pointer; padding:10px;">Sıfırla (Ctrl + R)</button>
+    </form>
+
+    <div id="result-area" class="section">
+        <h3>Test Sonucu</h3>
+        <div class="score-display" id="final-score">0</div>
+        <p id="performance-msg"></p>
+        <div id="error-analysis" style="text-align: left; font-size: 0.9rem; color: var(--text-muted);"></div>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 45 * 60;
+    let score = 0;
+    let questionsAnswered = new Set();
+    const totalQuestions = 7;
+
+    // Timer Logic
+    const timerEl = document.getElementById('timer');
+    const timerInterval = setInterval(() => {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerEl.innerText = `Süre: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+        if(timeLeft === 300) alert("⚠️ Son 5 dakikanız!");
+        if(timeLeft === 60) alert("⚠️ Son 1 dakikanız!");
+        if(timeLeft <= 0) {
+            clearInterval(timerInterval);
+            calculateScore();
+        }
+    }, 1000);
+
+    // Tilde Normalization
+    function normalize(str) {
+        return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
+    // Button Selection Logic
+    function checkBtn(btn, correctVal, explanation) {
+        const parent = btn.closest('.question');
+        const feedback = parent.querySelector('.feedback');
+        const buttons = parent.querySelectorAll('.btn-opt');
+        
+        if(questionsAnswered.has(parent)) return;
+
+        buttons.forEach(b => b.style.opacity = "0.5");
+        btn.style.opacity = "1";
+
+        if(normalize(btn.innerText) === normalize(correctVal)) {
+            btn.classList.add('correct');
+            feedback.style.color = "var(--success)";
+            feedback.innerHTML = "✅ " + explanation;
+            score += (100 / totalQuestions);
+        } else {
+            btn.classList.add('wrong');
+            feedback.style.color = "var(--error)";
+            feedback.innerHTML = "❌ " + explanation;
+            // Highlight correct one
+            buttons.forEach(b => {
+                if(normalize(b.innerText) === normalize(correctVal)) b.classList.add('correct');
+            });
+        }
+        feedback.style.display = "block";
+        questionsAnswered.add(parent);
+    }
+
+    // Input Field Logic
+    function handleInput(e, input, correctVal, explanation) {
+        if(e.key === "Enter") {
+            e.preventDefault();
+            const parent = input.closest('.question');
+            const feedback = parent.querySelector('.feedback');
+            
+            if(questionsAnswered.has(parent)) return;
+
+            if(normalize(input.value) === normalize(correctVal)) {
+                input.style.borderColor = "var(--success)";
+                feedback.style.color = "var(--success)";
+                feedback.innerHTML = "✅ Harika! " + explanation;
+                score += (100 / totalQuestions);
+            } else {
+                input.style.borderColor = "var(--error)";
+                feedback.style.color = "var(--error)";
+                feedback.innerHTML = "❌ " + explanation;
+            }
+            feedback.style.display = "block";
+            questionsAnswered.add(parent);
+            input.disabled = true;
+        }
+    }
+
+    // Final Calculation
+    function calculateScore() {
+        clearInterval(timerInterval);
+        document.getElementById('quiz-form').style.display = "none";
+        document.getElementById('result-area').style.display = "block";
+        const finalScore = Math.round(score);
+        document.getElementById('final-score').innerText = finalScore + "/100";
+        
+        let msg = "";
+        if(finalScore >= 80) msg = "Mükemmel! VaBien seviyesindesin! 🌟";
+        else if(finalScore >= 50) msg = "İyi gidiyorsun, biraz daha pratikle harika olacaksın! 📚";
+        else msg = "Görsellere tekrar göz atmaya ne dersin? Başarabilirsin! 💪";
+        
+        document.getElementById('performance-msg').innerText = msg;
+        window.scrollTo(0, 0);
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+        if(e.ctrlKey && e.key === "Enter") calculateScore();
+    });
+</script>
+
+</body>
+</html>
